@@ -3,10 +3,6 @@ package com.example.kidsapp.ui.screens.splash
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -14,9 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.kidsapp.R
 import com.example.kidsapp.ui.components.bouncyClickable
@@ -28,7 +22,7 @@ fun SplashScreen(navController: NavController) {
             .fillMaxSize()
             .background(Color(0xFF81D4FA))
     ) {
-        // Background Image
+        // Fullscreen Background Image (first_page.png includes artwork & "Let's Start" yellow button)
         Image(
             painter = painterResource(id = R.drawable.first_page),
             contentDescription = "Background",
@@ -36,41 +30,21 @@ fun SplashScreen(navController: NavController) {
             contentScale = ContentScale.FillBounds
         )
 
-        // Overlay UI
+        // Seamless transparent clickable area aligned precisely over the yellow button printed on first_page.png
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .statusBarsPadding()
-                .padding(24.dp),
+                .navigationBarsPadding()
+                .padding(horizontal = 24.dp, vertical = 32.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Bottom
         ) {
-            
-            Button(
-                onClick = { navController.navigate("language") },
+            Box(
                 modifier = Modifier
-                    .fillMaxWidth(0.9f)
-                    .height(72.dp)
-                    .bouncyClickable { navController.navigate("language") },
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF9800)), 
-                shape = RoundedCornerShape(36.dp),
-                elevation = ButtonDefaults.buttonElevation(defaultElevation = 8.dp)
-            ) {
-                Text("Let's Start 🚀", fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
-                Spacer(modifier = Modifier.width(8.dp))
-                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = "Start", tint = Color.White)
-            }
-            
-            Spacer(modifier = Modifier.height(24.dp))
-            
-            // Page indicator dots
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Box(modifier = Modifier.size(10.dp).background(Color(0xFFFFCA28), CircleShape))
-                Box(modifier = Modifier.size(10.dp).background(Color.White, CircleShape))
-                Box(modifier = Modifier.size(10.dp).background(Color.White, CircleShape))
-            }
-            
-            Spacer(modifier = Modifier.height(24.dp))
+                    .fillMaxWidth(0.88f)
+                    .height(90.dp)
+                    .bouncyClickable { navController.navigate("language") }
+            )
         }
     }
 }
