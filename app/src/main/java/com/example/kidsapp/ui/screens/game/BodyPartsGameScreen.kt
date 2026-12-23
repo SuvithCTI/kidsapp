@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.kidsapp.ui.components.bouncyClickable
+import com.example.kidsapp.ui.components.AppText
 
 @Composable
 fun BodyPartsGameScreen(navController: NavController) {
@@ -70,21 +71,21 @@ fun BodyPartsGameScreen(navController: NavController) {
                 colors = CardDefaults.cardColors(containerColor = Color(0xFFFFD54F))
             ) {
                 Row(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("⭐ $score", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFFE65100))
+                    AppText("⭐ $score", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFFE65100))
                 }
             }
         }
         
         Spacer(modifier = Modifier.height(48.dp))
         
-        Text(
+        AppText(
             text = "Where is the...",
             fontSize = 24.sp,
             color = Color(0xFF880E4F),
             modifier = Modifier.fillMaxWidth(),
             textAlign = androidx.compose.ui.text.style.TextAlign.Center
         )
-        Text(
+        AppText(
             text = target,
             fontSize = 56.sp,
             fontWeight = FontWeight.Black,
@@ -119,7 +120,7 @@ fun BodyPartsGameScreen(navController: NavController) {
                     elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
                 ) {
                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                        Text(bodyPartsMap[opt]!!, fontSize = 72.sp)
+                        AppText(bodyPartsMap[opt]!!, fontSize = 72.sp)
                     }
                 }
             }

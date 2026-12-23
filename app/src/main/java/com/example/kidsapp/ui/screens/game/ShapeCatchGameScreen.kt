@@ -26,6 +26,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.example.kidsapp.ui.components.AppText
 import kotlinx.coroutines.delay
 import kotlin.random.Random
 
@@ -128,7 +129,7 @@ fun ShapeCatchGameScreen(navController: NavController) {
                         modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Catch: ", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color(0xFF424242))
+                        AppText("Catch: ", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color(0xFF424242))
                         Spacer(modifier = Modifier.width(8.dp))
                         Box(modifier = Modifier.size(24.dp)) {
                             ShapeGraphics(type = targetShapeType.value, color = Color(0xFFE65100))
@@ -141,7 +142,7 @@ fun ShapeCatchGameScreen(navController: NavController) {
                     colors = CardDefaults.cardColors(containerColor = Color(0xFFFFD54F))
                 ) {
                     Row(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text("⭐ ${score.value}", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFFE65100))
+                        AppText("⭐ ${score.value}", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFFE65100))
                     }
                 }
             }

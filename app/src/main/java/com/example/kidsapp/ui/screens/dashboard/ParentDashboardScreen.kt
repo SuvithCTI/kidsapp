@@ -27,6 +27,7 @@ import androidx.compose.runtime.setValue
 import com.example.kidsapp.UserProfile
 import com.example.kidsapp.ui.components.AvatarDisplay
 import com.example.kidsapp.ui.components.bouncyClickable
+import com.example.kidsapp.ui.components.AppText
 
 @Composable
 fun ParentDashboardScreen(navController: NavController) {
@@ -66,7 +67,7 @@ fun ParentDashboardScreen(navController: NavController) {
                         IconButton(onClick = { navController.popBackStack() }) {
                             Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
                         }
-                        Text("Parent Dashboard", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                        AppText("Parent Dashboard", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color.White)
                         IconButton(onClick = { }) {
                             Icon(Icons.Default.Settings, contentDescription = "Settings", tint = Color.White)
                         }
@@ -116,8 +117,8 @@ fun DashboardOverview() {
                     }
                     Spacer(modifier = Modifier.width(16.dp))
                     Column {
-                        Text(UserProfile.name.value, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF1A237E))
-                        Text("Switch Child ▼", fontSize = 14.sp, color = Color(0xFF5C6BC0))
+                        AppText(UserProfile.name.value, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF1A237E))
+                        AppText("Switch Child ▼", fontSize = 14.sp, color = Color(0xFF5C6BC0))
                     }
                 }
             }
@@ -138,7 +139,7 @@ fun DashboardOverview() {
 
         // Weekly Progress
         Column(modifier = Modifier.padding(horizontal = 24.dp).offset(y = (-16).dp)) {
-            Text("Weekly Progress", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color(0xFF424242))
+            AppText("Weekly Progress", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color(0xFF424242))
             Spacer(modifier = Modifier.height(16.dp))
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -167,7 +168,7 @@ fun DashboardOverview() {
                                     .background(Color(0xFF5C6BC0))
                             )
                             Spacer(modifier = Modifier.height(8.dp))
-                            Text(d, fontSize = 12.sp, color = Color(0xFF757575))
+                            AppText(d, fontSize = 12.sp, color = Color(0xFF757575))
                         }
                     }
                 }
@@ -176,7 +177,7 @@ fun DashboardOverview() {
 
         // Subject Performance
         Column(modifier = Modifier.padding(horizontal = 24.dp)) {
-            Text("Subject Performance", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color(0xFF424242))
+            AppText("Subject Performance", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color(0xFF424242))
             Spacer(modifier = Modifier.height(16.dp))
             Card(
                 modifier = Modifier.fillMaxWidth(),
@@ -214,12 +215,12 @@ fun ProfileContent() {
             modifier = Modifier.padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            Text("Child's Profile", fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF1A237E))
+            AppText("Child's Profile", fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF1A237E))
             
             OutlinedTextField(
                 value = childName,
                 onValueChange = { childName = it; isSaved = false },
-                label = { Text("Child's Name") },
+                label = { AppText("Child's Name") },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 shape = RoundedCornerShape(12.dp)
@@ -228,7 +229,7 @@ fun ProfileContent() {
             OutlinedTextField(
                 value = childAge,
                 onValueChange = { childAge = it; isSaved = false },
-                label = { Text("Age") },
+                label = { AppText("Age") },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 shape = RoundedCornerShape(12.dp)
@@ -248,7 +249,7 @@ fun ProfileContent() {
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF00E676)),
                 shape = RoundedCornerShape(12.dp)
             ) {
-                Text(if (isSaved) "Saved! ✅" else "Save Profile", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                AppText(if (isSaved) "Saved! ✅" else "Save Profile", fontSize = 18.sp, fontWeight = FontWeight.Bold)
             }
         }
     }
@@ -267,8 +268,8 @@ fun StatItem(value: String, label: String, color: Color) {
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(value, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = color)
-            Text(label, fontSize = 12.sp, color = Color(0xFF757575))
+            AppText(value, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = color)
+            AppText(label, fontSize = 12.sp, color = Color(0xFF757575))
         }
     }
 }
@@ -280,8 +281,8 @@ fun SubjectProgress(subject: String, progress: Float, color: Color) {
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text(subject, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF424242))
-            Text("${(progress * 100).toInt()}%", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = color)
+            AppText(subject, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = Color(0xFF424242))
+            AppText("${(progress * 100).toInt()}%", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = color)
         }
         Spacer(modifier = Modifier.height(8.dp))
         LinearProgressIndicator(
@@ -301,19 +302,19 @@ fun DashboardBottomNav(navController: NavController, selectedTab: String, onTabS
     NavigationBar(containerColor = Color.White) {
         NavigationBarItem(
             icon = { Icon(Icons.Default.Home, contentDescription = "Home") },
-            label = { Text("Home") },
+            label = { AppText("Home") },
             selected = false,
             onClick = { navController.navigate("home") }
         )
         NavigationBarItem(
             icon = { Icon(Icons.Default.Analytics, contentDescription = "Overview") },
-            label = { Text("Overview") },
+            label = { AppText("Overview") },
             selected = selectedTab == "Overview",
             onClick = { onTabSelect("Overview") }
         )
         NavigationBarItem(
             icon = { Icon(Icons.Default.Person, contentDescription = "Profile") },
-            label = { Text("Profile") },
+            label = { AppText("Profile") },
             selected = selectedTab == "Profile",
             onClick = { onTabSelect("Profile") }
         )

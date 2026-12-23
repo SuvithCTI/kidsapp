@@ -21,6 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.example.kidsapp.ui.components.AppText
 import kotlinx.coroutines.delay
 import kotlin.random.Random
 
@@ -120,8 +121,8 @@ fun ColorMatchGameScreen(navController: NavController) {
                         modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("Find: ", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color(0xFF424242))
-                        Text(targetColor.value, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = colorMap[targetColor.value]!!)
+                        AppText("Find: ", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color(0xFF424242))
+                        AppText(targetColor.value, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = colorMap[targetColor.value]!!)
                     }
                 }
                 
@@ -130,7 +131,7 @@ fun ColorMatchGameScreen(navController: NavController) {
                     colors = CardDefaults.cardColors(containerColor = Color(0xFFFFD54F))
                 ) {
                     Row(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text("⭐ ${score.value}", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFFE65100))
+                        AppText("⭐ ${score.value}", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFFE65100))
                     }
                 }
             }

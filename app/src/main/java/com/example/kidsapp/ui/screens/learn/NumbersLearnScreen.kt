@@ -19,6 +19,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.kidsapp.ui.components.bouncyClickable
+import com.example.kidsapp.ui.components.AppText
 
 @Composable
 fun NumbersLearnScreen(navController: NavController) {
@@ -68,7 +69,7 @@ fun NumbersLearnScreen(navController: NavController) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color(0xFF2E7D32))
             }
             Spacer(modifier = Modifier.width(16.dp))
-            Text(
+            AppText(
                 text = if (selectedNumber == null) "123 Numbers" else "Number ${selectedNumber}", 
                 fontSize = 26.sp, 
                 fontWeight = FontWeight.ExtraBold, 
@@ -101,7 +102,7 @@ fun NumbersLearnScreen(navController: NavController) {
                                     elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
                                 ) {
                                     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                        Text(i.toString(), fontSize = 64.sp, fontWeight = FontWeight.Black, color = Color(0xFF37474F))
+                                        AppText(i.toString(), fontSize = 64.sp, fontWeight = FontWeight.Black, color = Color(0xFF37474F))
                                     }
                                 }
                             }
@@ -125,8 +126,8 @@ fun NumbersLearnScreen(navController: NavController) {
                             modifier = Modifier.padding(24.dp).fillMaxWidth(),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            Text(num.toString(), fontSize = 110.sp, fontWeight = FontWeight.Black, color = Color(0xFF1B5E20))
-                            Text(numberWords[num], fontSize = 38.sp, fontWeight = FontWeight.Bold, color = Color(0xFF388E3C))
+                            AppText(num.toString(), fontSize = 110.sp, fontWeight = FontWeight.Black, color = Color(0xFF1B5E20))
+                            AppText(numberWords[num], fontSize = 38.sp, fontWeight = FontWeight.Bold, color = Color(0xFF388E3C))
                             
                             Spacer(modifier = Modifier.height(24.dp))
                             
@@ -139,7 +140,7 @@ fun NumbersLearnScreen(navController: NavController) {
                                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                         val count = if (r == 0) itemsPerRow else num - itemsPerRow
                                         for (c in 0 until count) {
-                                            Text(emoji, fontSize = 42.sp)
+                                            AppText(emoji, fontSize = 42.sp)
                                         }
                                     }
                                     Spacer(modifier = Modifier.height(12.dp))

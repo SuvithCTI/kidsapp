@@ -23,6 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.example.kidsapp.ui.components.AppText
 import kotlinx.coroutines.delay
 
 @Composable
@@ -89,8 +90,8 @@ fun AnimalWhackGameScreen(navController: NavController) {
                     modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("Find: ", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color(0xFF424242))
-                    Text(targetAnimal.value, fontSize = 28.sp)
+                    AppText("Find: ", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color(0xFF424242))
+                    AppText(targetAnimal.value, fontSize = 28.sp)
                 }
             }
             
@@ -99,7 +100,7 @@ fun AnimalWhackGameScreen(navController: NavController) {
                 colors = CardDefaults.cardColors(containerColor = Color(0xFFFFD54F))
             ) {
                 Row(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("⭐ ${score.value}", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFFE65100))
+                    AppText("⭐ ${score.value}", fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFFE65100))
                 }
             }
         }
@@ -135,7 +136,7 @@ fun AnimalWhackGameScreen(navController: NavController) {
                     contentAlignment = Alignment.Center
                 ) {
                     if (animal != null) {
-                        Text(animal, fontSize = 56.sp)
+                        AppText(animal, fontSize = 56.sp)
                     }
                 }
             }

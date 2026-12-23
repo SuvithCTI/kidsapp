@@ -6,6 +6,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import com.example.kidsapp.UserProfile
 import com.example.kidsapp.utils.TranslatorUtil
@@ -17,7 +18,10 @@ fun AppText(
     color: Color = Color.Unspecified,
     fontSize: TextUnit = TextUnit.Unspecified,
     fontWeight: FontWeight? = null,
-    textAlign: TextAlign? = null
+    textAlign: TextAlign? = null,
+    maxLines: Int = Int.MAX_VALUE,
+    overflow: TextOverflow = TextOverflow.Clip,
+    softWrap: Boolean = true
 ) {
     var translatedText by remember(text, UserProfile.language.value) { mutableStateOf(text) }
 
@@ -37,6 +41,9 @@ fun AppText(
         color = color,
         fontSize = fontSize,
         fontWeight = fontWeight,
-        textAlign = textAlign
+        textAlign = textAlign,
+        maxLines = maxLines,
+        overflow = overflow,
+        softWrap = softWrap
     )
 }

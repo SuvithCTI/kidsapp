@@ -28,11 +28,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.example.kidsapp.UserProfile
 import com.example.kidsapp.ui.components.bouncyClickable
+import com.example.kidsapp.ui.components.AppText
 
 @Composable
 fun LanguageScreen(navController: NavController) {
-    var selectedLanguage by remember { mutableStateOf<String?>("English") }
+    var selectedLanguage by remember { mutableStateOf<String?>(UserProfile.language.value) }
 
     val languages = listOf(
         Pair("Tamil", "தமிழ் 🇮🇳"),
@@ -90,7 +92,7 @@ fun LanguageScreen(navController: NavController) {
                     modifier = Modifier.padding(16.dp).fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text(
+                    AppText(
                         text = "Choose Your Language",
                         fontSize = 24.sp,
                         fontWeight = FontWeight.ExtraBold,
@@ -152,6 +154,7 @@ fun LanguageScreen(navController: NavController) {
             Button(
                 onClick = {
                     if (selectedLanguage != null) {
+                        UserProfile.language.value = selectedLanguage!!
                         navController.navigate("avatar")
                     }
                 },
@@ -160,6 +163,7 @@ fun LanguageScreen(navController: NavController) {
                     .height(64.dp)
                     .bouncyClickable {
                         if (selectedLanguage != null) {
+                            UserProfile.language.value = selectedLanguage!!
                             navController.navigate("avatar")
                         }
                     },
@@ -167,7 +171,7 @@ fun LanguageScreen(navController: NavController) {
                 colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50)),
                 enabled = selectedLanguage != null
             ) {
-                Text("Next ->", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                AppText("Next ->", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color.White)
                 Spacer(modifier = Modifier.width(8.dp))
                 Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = "Next", tint = Color.White)
             }

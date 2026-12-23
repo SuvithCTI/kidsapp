@@ -27,16 +27,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.kidsapp.UserProfile
 import com.example.kidsapp.ui.components.AvatarDisplay
+import com.example.kidsapp.ui.components.AppText
 import com.example.kidsapp.ui.components.bouncyClickable
 
 @Composable
 fun HomeScreen(navController: NavController) {
-    // Playful sky-to-grass gradient
     val backgroundGradient = Brush.verticalGradient(
         colors = listOf(Color(0xFF64B5F6), Color(0xFF81C784), Color(0xFF4CAF50))
     )
@@ -55,7 +56,7 @@ fun HomeScreen(navController: NavController) {
                 modifier = Modifier
                     .fillMaxSize()
                     .statusBarsPadding()
-                    .padding(horizontal = 24.dp)
+                    .padding(horizontal = 20.dp)
                     .verticalScroll(rememberScrollState())
             ) {
                 Spacer(modifier = Modifier.height(16.dp))
@@ -66,87 +67,128 @@ fun HomeScreen(navController: NavController) {
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    // Profile Bubble
+                    // Profile Bubble Card
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
                             .weight(1f)
-                            .shadow(8.dp, RoundedCornerShape(percent = 50))
+                            .shadow(6.dp, RoundedCornerShape(percent = 50))
                             .background(Color.White, RoundedCornerShape(percent = 50))
                             .bouncyClickable { navController.navigate("dashboard") }
-                            .padding(end = 16.dp)
+                            .padding(end = 12.dp)
                     ) {
                         // Avatar Circle
                         Box(
                             modifier = Modifier
-                                .size(65.dp)
-                                .background(Color(0xFF81D4FA), CircleShape) // Blue border to match
+                                .size(56.dp)
+                                .background(Color(0xFF81D4FA), CircleShape)
                                 .padding(3.dp)
                                 .background(Color.White, CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
                             AvatarDisplay(modifier = Modifier.fillMaxSize().clip(CircleShape))
                         }
-                        Spacer(modifier = Modifier.width(12.dp))
+                        Spacer(modifier = Modifier.width(10.dp))
                         
-                        Column(modifier = Modifier.padding(vertical = 8.dp)) {
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(vertical = 6.dp)
+                        ) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(
+                                AppText(
                                     text = "Hello, ${UserProfile.name.value}!", 
-                                    fontSize = 18.sp, 
+                                    fontSize = 15.sp, 
                                     fontWeight = FontWeight.ExtraBold, 
-                                    color = Color(0xFF1565C0)
+                                    color = Color(0xFF1565C0),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Icon(Icons.Default.Star, contentDescription = "Star", tint = Color(0xFFFFC107), modifier = Modifier.size(18.dp))
+                                Icon(
+                                    Icons.Default.Star, 
+                                    contentDescription = "Star", 
+                                    tint = Color(0xFFFFC107), 
+                                    modifier = Modifier.size(16.dp)
+                                )
                             }
-                            Text(
+                            AppText(
                                 text = "Ready to learn today?", 
-                                fontSize = 13.sp, 
+                                fontSize = 12.sp, 
                                 fontWeight = FontWeight.Medium, 
-                                color = Color(0xFF1976D2)
+                                color = Color(0xFF1976D2),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
                     }
                     
-                    Spacer(modifier = Modifier.width(16.dp))
+                    Spacer(modifier = Modifier.width(12.dp))
                     
                     // Settings Button
                     Box(
                         modifier = Modifier
-                            .size(56.dp)
-                            .shadow(8.dp, CircleShape)
+                            .size(52.dp)
+                            .shadow(6.dp, CircleShape)
                             .background(Color.White, CircleShape)
                             .bouncyClickable { navController.navigate("dashboard") },
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(Icons.Default.Settings, contentDescription = "Settings", tint = Color(0xFF1A237E), modifier = Modifier.size(32.dp))
+                        Icon(
+                            Icons.Default.Settings, 
+                            contentDescription = "Settings", 
+                            tint = Color(0xFF1A237E), 
+                            modifier = Modifier.size(28.dp)
+                        )
                     }
                 }
                 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(20.dp))
                 
                 // Progress Card
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(24.dp),
                     colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF9C4)),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
+                    elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
                 ) {
                     Column(
-                        modifier = Modifier.padding(20.dp)
+                        modifier = Modifier.padding(18.dp)
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(Icons.Default.Star, contentDescription = "Star", tint = Color(0xFFFF9800), modifier = Modifier.size(32.dp))
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.weight(1f)
+                            ) {
+                                Icon(
+                                    Icons.Default.Star, 
+                                    contentDescription = "Star", 
+                                    tint = Color(0xFFFF9800), 
+                                    modifier = Modifier.size(28.dp)
+                                )
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Your Learning Progress", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1A237E))
+                                AppText(
+                                    text = "Your Learning Progress", 
+                                    fontSize = 16.sp, 
+                                    fontWeight = FontWeight.Bold, 
+                                    color = Color(0xFF1A237E),
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
                             }
-                            Text("65%", fontSize = 22.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF1A237E))
+                            Spacer(modifier = Modifier.width(8.dp))
+                            AppText(
+                                text = "65%", 
+                                fontSize = 20.sp, 
+                                fontWeight = FontWeight.ExtraBold, 
+                                color = Color(0xFF1A237E),
+                                maxLines = 1,
+                                softWrap = false
+                            )
                         }
                         
                         Spacer(modifier = Modifier.height(12.dp))
@@ -155,39 +197,42 @@ fun HomeScreen(navController: NavController) {
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(16.dp)
-                                .background(Color(0xFFE0E0E0), RoundedCornerShape(8.dp))
+                                .height(14.dp)
+                                .background(Color(0xFFE0E0E0), RoundedCornerShape(7.dp))
                         ) {
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth(0.65f)
                                     .fillMaxHeight()
-                                    .background(Color(0xFF4CAF50), RoundedCornerShape(8.dp))
+                                    .background(Color(0xFF4CAF50), RoundedCornerShape(7.dp))
                             )
                         }
                         
-                        Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(10.dp))
                         
-                        Text(
+                        AppText(
                             text = "⭐ Great Job!", 
                             modifier = Modifier.fillMaxWidth(), 
                             textAlign = TextAlign.Center,
-                            fontSize = 18.sp,
+                            fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFFE65100)
                         )
                     }
                 }
                 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(20.dp))
                 
                 // 2x2 Grid of Activities
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(), 
+                    horizontalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
                     ActivityCard(
                         modifier = Modifier.weight(1f),
                         title = "Learn",
                         subtitle = "(Letters & Numbers)",
-                        color = Color(0xFFFF80AB), // Pink
+                        color = Color(0xFFFF80AB),
                         icon = Icons.AutoMirrored.Filled.MenuBook,
                         onClick = { navController.navigate("learn") }
                     )
@@ -195,20 +240,23 @@ fun HomeScreen(navController: NavController) {
                         modifier = Modifier.weight(1f),
                         title = "Play",
                         subtitle = "Fun Games",
-                        color = Color(0xFF64FFDA), // Teal/Green
+                        color = Color(0xFF64FFDA),
                         icon = Icons.Default.SportsEsports,
                         onClick = { navController.navigate("quiz") }
                     )
                 }
                 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(14.dp))
                 
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(), 
+                    horizontalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
                     ActivityCard(
                         modifier = Modifier.weight(1f),
                         title = "Sing",
                         subtitle = "Rhymes & Songs",
-                        color = Color(0xFFB388FF), // Purple
+                        color = Color(0xFFB388FF),
                         icon = Icons.Default.LibraryMusic,
                         onClick = {  }
                     )
@@ -216,30 +264,51 @@ fun HomeScreen(navController: NavController) {
                         modifier = Modifier.weight(1f),
                         title = "Stories",
                         subtitle = "Read & Enjoy",
-                        color = Color(0xFFFFD54F), // Yellow/Orange
+                        color = Color(0xFFFFD54F),
                         icon = Icons.Default.Book,
                         onClick = {  }
                     )
                 }
                 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(20.dp))
                 
                 // Today's Challenge
                 Card(
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 20.dp),
                     shape = RoundedCornerShape(24.dp),
                     colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF3E0)),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
+                    elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
                 ) {
                     Row(
-                        modifier = Modifier.padding(20.dp).fillMaxWidth(),
+                        modifier = Modifier
+                            .padding(18.dp)
+                            .fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Icon(Icons.Default.EmojiEvents, contentDescription = "Trophy", tint = Color(0xFFFFB300), modifier = Modifier.size(48.dp))
-                        Spacer(modifier = Modifier.width(16.dp))
+                        Icon(
+                            Icons.Default.EmojiEvents, 
+                            contentDescription = "Trophy", 
+                            tint = Color(0xFFFFB300), 
+                            modifier = Modifier.size(42.dp)
+                        )
+                        Spacer(modifier = Modifier.width(14.dp))
                         Column {
-                            Text("Today's Challenge", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1A237E))
-                            Text("Complete Tasks", fontSize = 14.sp, fontWeight = FontWeight.Medium, color = Color(0xFF424242))
+                            AppText(
+                                text = "Today's Challenge", 
+                                fontSize = 16.sp, 
+                                fontWeight = FontWeight.Bold, 
+                                color = Color(0xFF1A237E),
+                                maxLines = 1
+                            )
+                            AppText(
+                                text = "Complete Tasks", 
+                                fontSize = 13.sp, 
+                                fontWeight = FontWeight.Medium, 
+                                color = Color(0xFF424242),
+                                maxLines = 1
+                            )
                         }
                     }
                 }
@@ -263,17 +332,41 @@ fun ActivityCard(
             .bouncyClickable(onClick),
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(containerColor = color),
-        elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
     ) {
         Column(
-            modifier = Modifier.fillMaxSize().padding(16.dp),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(12.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Icon(icon, contentDescription = title, tint = Color.White, modifier = Modifier.size(64.dp))
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(title, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
-            Text(subtitle, fontSize = 12.sp, fontWeight = FontWeight.Medium, color = Color.White, textAlign = TextAlign.Center)
+            Icon(
+                imageVector = icon, 
+                contentDescription = title, 
+                tint = Color.White, 
+                modifier = Modifier.size(48.dp)
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            AppText(
+                text = title, 
+                fontSize = 18.sp, 
+                fontWeight = FontWeight.ExtraBold, 
+                color = Color.White,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            AppText(
+                text = subtitle, 
+                fontSize = 11.sp, 
+                fontWeight = FontWeight.Medium, 
+                color = Color.White, 
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
         }
     }
 }
@@ -288,7 +381,7 @@ fun HomeBottomNavigation(navController: NavController) {
             selected = true,
             onClick = { },
             icon = { Icon(Icons.Default.Home, contentDescription = "Home") },
-            label = { Text("Home", fontWeight = FontWeight.Bold) },
+            label = { AppText("Home", fontWeight = FontWeight.Bold) },
             colors = NavigationBarItemDefaults.colors(
                 selectedIconColor = Color(0xFF1565C0),
                 selectedTextColor = Color(0xFF1565C0),
@@ -299,7 +392,7 @@ fun HomeBottomNavigation(navController: NavController) {
             selected = false,
             onClick = { navController.navigate("learn") },
             icon = { Icon(Icons.AutoMirrored.Filled.MenuBook, contentDescription = "My Learning") },
-            label = { Text("My Learning") },
+            label = { AppText("My Learning") },
             colors = NavigationBarItemDefaults.colors(
                 unselectedIconColor = Color.Gray,
                 unselectedTextColor = Color.Gray
@@ -309,7 +402,7 @@ fun HomeBottomNavigation(navController: NavController) {
             selected = false,
             onClick = { navController.navigate("dashboard") },
             icon = { Icon(Icons.Default.Person, contentDescription = "Profile") },
-            label = { Text("Profile") },
+            label = { AppText("Profile") },
             colors = NavigationBarItemDefaults.colors(
                 unselectedIconColor = Color.Gray,
                 unselectedTextColor = Color.Gray

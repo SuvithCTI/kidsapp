@@ -30,6 +30,7 @@ import androidx.navigation.NavController
 import com.example.kidsapp.UserProfile
 import com.example.kidsapp.ui.components.VectorAvatar
 import com.example.kidsapp.ui.components.bouncyClickable
+import com.example.kidsapp.ui.components.AppText
 
 @Composable
 fun AvatarScreen(navController: NavController) {
@@ -52,7 +53,7 @@ fun AvatarScreen(navController: NavController) {
         Spacer(modifier = Modifier.height(16.dp))
         
         // Header
-        Text(
+        AppText(
             text = "Choose Your Avatar",
             fontSize = 30.sp,
             fontWeight = FontWeight.ExtraBold,
@@ -60,7 +61,7 @@ fun AvatarScreen(navController: NavController) {
             textAlign = TextAlign.Center
         )
         Spacer(modifier = Modifier.height(4.dp))
-        Text(
+        AppText(
             text = "Pick a character you like!",
             fontSize = 16.sp,
             fontWeight = FontWeight.Medium,
@@ -98,7 +99,7 @@ fun AvatarScreen(navController: NavController) {
             value = name,
             onValueChange = { name = it },
             modifier = Modifier.fillMaxWidth(),
-            placeholder = { Text("Enter your name") },
+            placeholder = { AppText("Enter your name") },
             leadingIcon = { Icon(Icons.Default.Person, contentDescription = "User Icon", tint = Color(0xFF1976D2)) },
             shape = RoundedCornerShape(24.dp),
             colors = OutlinedTextFieldDefaults.colors(
@@ -138,7 +139,7 @@ fun AvatarScreen(navController: NavController) {
             ),
             enabled = name.isNotBlank() && selectedAvatar != null
         ) {
-            Text("Continue", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.White)
+            AppText("Continue", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.White)
             Spacer(modifier = Modifier.width(8.dp))
             Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = "Continue", tint = Color.White)
         }

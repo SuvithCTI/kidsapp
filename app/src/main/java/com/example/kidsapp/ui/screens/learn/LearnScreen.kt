@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.kidsapp.ui.components.bouncyClickable
+import com.example.kidsapp.ui.components.AppText
 
 data class Category(val title: String, val emoji: String)
 
@@ -62,8 +63,8 @@ fun LearnScreen(navController: NavController) {
             }
             
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text("Let's Learn!", fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF3F51B5))
-                Text("Tap on a category", fontSize = 13.sp, color = Color(0xFF5C6BC0))
+                AppText("Let's Learn!", fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF3F51B5))
+                AppText("Tap on a category", fontSize = 13.sp, color = Color(0xFF5C6BC0))
             }
             
             Card(
@@ -76,7 +77,7 @@ fun LearnScreen(navController: NavController) {
                 ) {
                     Icon(Icons.Default.Star, contentDescription = "Star", tint = Color(0xFFE65100), modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("25", fontWeight = FontWeight.Bold, color = Color(0xFFE65100))
+                    AppText("25", fontWeight = FontWeight.Bold, color = Color(0xFFE65100))
                 }
             }
         }
@@ -119,9 +120,9 @@ fun LearnScreen(navController: NavController) {
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center
                         ) {
-                            Text(text = category.emoji, fontSize = 48.sp)
+                            AppText(text = category.emoji, fontSize = 48.sp)
                             Spacer(modifier = Modifier.height(8.dp))
-                            Text(
+                            AppText(
                                 text = category.title,
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Bold,
