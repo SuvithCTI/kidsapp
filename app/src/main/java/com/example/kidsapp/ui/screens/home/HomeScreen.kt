@@ -242,7 +242,7 @@ fun HomeScreen(navController: NavController) {
                         subtitle = "Fun Games",
                         color = Color(0xFF64FFDA),
                         icon = Icons.Default.SportsEsports,
-                        onClick = { navController.navigate("quiz") }
+                        onClick = { navController.navigate("games_hub") }
                     )
                 }
                 
@@ -258,7 +258,7 @@ fun HomeScreen(navController: NavController) {
                         subtitle = "Rhymes & Songs",
                         color = Color(0xFFB388FF),
                         icon = Icons.Default.LibraryMusic,
-                        onClick = {  }
+                        onClick = { navController.navigate("rhymes") }
                     )
                     ActivityCard(
                         modifier = Modifier.weight(1f),
@@ -266,7 +266,7 @@ fun HomeScreen(navController: NavController) {
                         subtitle = "Read & Enjoy",
                         color = Color(0xFFFFD54F),
                         icon = Icons.Default.Book,
-                        onClick = {  }
+                        onClick = { navController.navigate("stories") }
                     )
                 }
                 

@@ -19,19 +19,24 @@ import com.example.kidsapp.ui.screens.dashboard.ParentDashboardScreen
 import com.example.kidsapp.ui.screens.home.HomeScreen
 import com.example.kidsapp.ui.screens.language.LanguageScreen
 import com.example.kidsapp.ui.screens.learn.AbcLettersScreen
+import com.example.kidsapp.ui.screens.learn.AnimalsLearnScreen
+import com.example.kidsapp.ui.screens.learn.BodyPartsLearnScreen
 import com.example.kidsapp.ui.screens.learn.ColorsLearnScreen
 import com.example.kidsapp.ui.screens.learn.FruitsLearnScreen
 import com.example.kidsapp.ui.screens.learn.LearnScreen
 import com.example.kidsapp.ui.screens.learn.NumbersLearnScreen
+import com.example.kidsapp.ui.screens.learn.RhymesScreen
 import com.example.kidsapp.ui.screens.learn.ShapesLearnScreen
+import com.example.kidsapp.ui.screens.learn.StoriesScreen
 import com.example.kidsapp.ui.screens.learn.TamilLettersScreen
 import com.example.kidsapp.ui.screens.quiz.QuizScreen
 import com.example.kidsapp.ui.screens.splash.SplashScreen
-import com.example.kidsapp.ui.screens.game.BubbleGameScreen
-import com.example.kidsapp.ui.screens.game.ShapeCatchGameScreen
-import com.example.kidsapp.ui.screens.game.ColorMatchGameScreen
 import com.example.kidsapp.ui.screens.game.AnimalWhackGameScreen
 import com.example.kidsapp.ui.screens.game.BodyPartsGameScreen
+import com.example.kidsapp.ui.screens.game.BubbleGameScreen
+import com.example.kidsapp.ui.screens.game.ColorMatchGameScreen
+import com.example.kidsapp.ui.screens.game.GamesHubScreen
+import com.example.kidsapp.ui.screens.game.ShapeCatchGameScreen
 import com.example.kidsapp.ui.theme.KidsAppTheme
 
 import androidx.compose.runtime.mutableStateOf
@@ -83,12 +88,17 @@ fun AppNavigation(modifier: Modifier = Modifier) {
         composable("shapes_learn") { ShapesLearnScreen(navController) }
         composable("colors_learn") { ColorsLearnScreen(navController) }
         composable("fruits_learn") { FruitsLearnScreen(navController) }
+        composable("animals_learn") { AnimalsLearnScreen(navController) }
+        composable("body_parts_learn") { BodyPartsLearnScreen(navController) }
+        composable("games_hub") { GamesHubScreen(navController) }
         composable("quiz") { QuizScreen(navController) }
         composable("realtime_game") { BubbleGameScreen(navController) }
         composable("shape_game") { ShapeCatchGameScreen(navController) }
         composable("color_game") { ColorMatchGameScreen(navController) }
         composable("animal_game") { AnimalWhackGameScreen(navController) }
         composable("body_parts_game") { BodyPartsGameScreen(navController) }
+        composable("rhymes") { RhymesScreen(navController) }
+        composable("stories") { StoriesScreen(navController) }
         composable("dashboard") { ParentDashboardScreen(navController) }
     }
 }

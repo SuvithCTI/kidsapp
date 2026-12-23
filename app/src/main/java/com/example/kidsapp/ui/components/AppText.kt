@@ -19,6 +19,7 @@ fun AppText(
     fontSize: TextUnit = TextUnit.Unspecified,
     fontWeight: FontWeight? = null,
     textAlign: TextAlign? = null,
+    lineHeight: TextUnit = TextUnit.Unspecified,
     maxLines: Int = Int.MAX_VALUE,
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true
@@ -35,6 +36,7 @@ fun AppText(
         fontSize = fontSize,
         fontWeight = fontWeight,
         textAlign = textAlign,
+        lineHeight = lineHeight,
         maxLines = maxLines,
         overflow = overflow,
         softWrap = softWrap

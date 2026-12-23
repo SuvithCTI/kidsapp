@@ -104,8 +104,8 @@ fun LearnScreen(navController: NavController) {
                                     "Shapes" -> navController.navigate("shapes_learn")
                                     "Colors" -> navController.navigate("colors_learn")
                                     "Fruits & Veggies" -> navController.navigate("fruits_learn")
-                                    "Animals" -> navController.navigate("animal_game")
-                                    "Body Parts" -> navController.navigate("body_parts_game")
+                                    "Animals" -> navController.navigate("animals_learn")
+                                    "Body Parts" -> navController.navigate("body_parts_learn")
                                     else -> navController.navigate("quiz")
                                 }
                             },

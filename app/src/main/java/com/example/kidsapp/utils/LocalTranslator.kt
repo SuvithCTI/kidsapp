@@ -128,7 +128,26 @@ object LocalTranslator {
         "Child's Name" to "குழந்தையின் பெயர்",
         "Age" to "வயது",
         "Save Profile" to "சுயவிவரத்தைச் சேமிக்கவும்",
-        "Switch Child ▼" to "குழந்தையை மாற்றவும் ▼"
+        "Switch Child ▼" to "குழந்தையை மாற்றவும் ▼",
+
+        // Songs & Stories
+        "Rhymes & Songs 🎵" to "ரைம்கள் & பாடல்கள் 🎵",
+        "Sing & learn together!" to "ஒன்றாகப் பாடி மகிழுங்கள்!",
+        "Play & Sing 🎵" to "பாடி மகிழுங்கள் 🎵",
+        "Pause Song" to "பாட்டை நிறுத்து",
+        "📜 Sing-Along Lyrics" to "📜 பாட்டின் வரிகள்",
+        "Twinkle Twinkle Little Star" to "டுவிங்கிள் டுவிங்கிள் லிட்டில் ஸ்டார்",
+        "The Wheels on the Bus" to "தி வீல்ஸ் ஆன் தி பஸ்",
+        "Old MacDonald Had a Farm" to "ஓல்ட் மெக்டொனால்ட் பார்ம்",
+        "Stories & Tales 📚" to "கதைகள் 📚",
+        "Read, Listen & Learn Morals!" to "படித்து, கேட்டு நீதி கற்றுக்கொள்ளுங்கள்!",
+        "Listen to Story 🎧" to "கதையைக் கேளுங்கள் 🎧",
+        "Pause Story" to "கதையை நிறுத்து",
+        "Moral of the Story:" to "கதையின் நீதி:",
+        "📖 Story Text" to "📖 கதை வரிகள்",
+        "The Tortoise and the Hare" to "ஆமையும் முயலும்",
+        "The Boy Who Cried Wolf" to "பொய் சொன்ன மேய்ப்பன்",
+        "The Thirsty Crow" to "தாகமுள்ள காகம்"
     )
 
     private val hindiMap = mapOf(
@@ -160,7 +179,25 @@ object LocalTranslator {
         "Colors" to "रंग",
         "Fruits & Veggies" to "फल और सब्जियां",
         "Animals" to "जानवर",
-        "Body Parts" to "शरीर के अंग"
+        "Body Parts" to "शरीर के अंग",
+
+        "Rhymes & Songs 🎵" to "कविताएं और गीत 🎵",
+        "Sing & learn together!" to "साथ मिलकर गाएं!",
+        "Play & Sing 🎵" to "गाएं 🎵",
+        "Pause Song" to "रोकें",
+        "📜 Sing-Along Lyrics" to "📜 गीत के बोल",
+        "Twinkle Twinkle Little Star" to "ट्विंकल ट्विंकल लिटिल स्टार",
+        "The Wheels on the Bus" to "द व्हील्स ऑन द बस",
+        "Old MacDonald Had a Farm" to "ओल्ड मैकडॉनल्ड का फार्म",
+        "Stories & Tales 📚" to "कहानियां 📚",
+        "Read, Listen & Learn Morals!" to "पढ़ें, सुनें और सीखें!",
+        "Listen to Story 🎧" to "कहानी सुनें 🎧",
+        "Pause Story" to "कहानी रोकें",
+        "Moral of the Story:" to "कहानी की सीख:",
+        "📖 Story Text" to "📖 कहानी के शब्द",
+        "The Tortoise and the Hare" to "कछुआ और खरगोश",
+        "The Boy Who Cried Wolf" to "झूठा चरवाहा",
+        "The Thirsty Crow" to "प्यासा कौआ"
     )
 
     fun translate(text: String, targetLang: String): String {
