@@ -36,6 +36,9 @@ import com.example.kidsapp.ui.screens.game.BodyPartsGameScreen
 import com.example.kidsapp.ui.screens.game.BubbleGameScreen
 import com.example.kidsapp.ui.screens.game.ColorMatchGameScreen
 import com.example.kidsapp.ui.screens.game.GamesHubScreen
+import com.example.kidsapp.ui.screens.game.MathGameScreen
+import com.example.kidsapp.ui.screens.game.MemoryGameScreen
+import com.example.kidsapp.ui.screens.game.PianoGameScreen
 import com.example.kidsapp.ui.screens.game.ShapeCatchGameScreen
 import com.example.kidsapp.ui.theme.KidsAppTheme
 
@@ -91,6 +94,9 @@ fun AppNavigation(modifier: Modifier = Modifier) {
         composable("animals_learn") { AnimalsLearnScreen(navController) }
         composable("body_parts_learn") { BodyPartsLearnScreen(navController) }
         composable("games_hub") { GamesHubScreen(navController) }
+        composable("memory_game") { MemoryGameScreen(navController) }
+        composable("piano_game") { PianoGameScreen(navController) }
+        composable("math_game") { MathGameScreen(navController) }
         composable("quiz") { QuizScreen(navController) }
         composable("realtime_game") { BubbleGameScreen(navController) }
         composable("shape_game") { ShapeCatchGameScreen(navController) }

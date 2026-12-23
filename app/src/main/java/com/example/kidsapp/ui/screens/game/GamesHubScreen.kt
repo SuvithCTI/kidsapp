@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
@@ -36,17 +37,24 @@ data class GameInfo(
 fun GamesHubScreen(navController: NavController) {
     val gamesList = listOf(
         GameInfo(
-            title = "Fruit Bubble Pop",
-            subtitle = "Pop floating fruit bubbles!",
-            emoji = "🫧",
-            route = "realtime_game",
+            title = "Memory Match",
+            subtitle = "Flip & match emoji pairs!",
+            emoji = "🧩",
+            route = "memory_game",
             gradientColors = listOf(Color(0xFF64B5F6), Color(0xFF1E88E5))
         ),
         GameInfo(
-            title = "Shape Catcher",
-            subtitle = "Catch matching falling shapes!",
-            emoji = "⭕",
-            route = "shape_game",
+            title = "Kids Piano",
+            subtitle = "Play tunes & music notes!",
+            emoji = "🎹",
+            route = "piano_game",
+            gradientColors = listOf(Color(0xFFBA68C8), Color(0xFF7B1FA2))
+        ),
+        GameInfo(
+            title = "Math Addition",
+            subtitle = "Solve fun math sums!",
+            emoji = "➕",
+            route = "math_game",
             gradientColors = listOf(Color(0xFFFFB74D), Color(0xFFF57C00))
         ),
         GameInfo(
@@ -57,24 +65,17 @@ fun GamesHubScreen(navController: NavController) {
             gradientColors = listOf(Color(0xFF81C784), Color(0xFF388E3C))
         ),
         GameInfo(
+            title = "Shape Catcher",
+            subtitle = "Catch matching falling shapes!",
+            emoji = "⭕",
+            route = "shape_game",
+            gradientColors = listOf(Color(0xFFFF8A65), Color(0xFFE64A19))
+        ),
+        GameInfo(
             title = "Whack-an-Animal",
             subtitle = "Whack the hiding animals!",
             emoji = "🔨",
             route = "animal_game",
-            gradientColors = listOf(Color(0xFFBA68C8), Color(0xFF7B1FA2))
-        ),
-        GameInfo(
-            title = "Body Parts Finder",
-            subtitle = "Identify correct body parts!",
-            emoji = "👁️",
-            route = "body_parts_game",
-            gradientColors = listOf(Color(0xFFFF8A65), Color(0xFFE64A19))
-        ),
-        GameInfo(
-            title = "Super Kids Quiz",
-            subtitle = "Answer questions & earn stars!",
-            emoji = "🎯",
-            route = "quiz",
             gradientColors = listOf(Color(0xFFFFD54F), Color(0xFFFF8F00))
         )
     )
@@ -159,7 +160,7 @@ fun GamesHubScreen(navController: NavController) {
                     Card(
                         modifier = Modifier
                             .weight(1f)
-                            .height(170.dp)
+                            .height(185.dp)
                             .bouncyClickable { navController.navigate(game.route) },
                         shape = RoundedCornerShape(24.dp),
                         elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
@@ -168,23 +169,24 @@ fun GamesHubScreen(navController: NavController) {
                             modifier = Modifier
                                 .fillMaxSize()
                                 .background(Brush.linearGradient(game.gradientColors))
-                                .padding(14.dp)
+                                .padding(12.dp)
                         ) {
                             Column(
                                 modifier = Modifier.fillMaxSize(),
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.SpaceBetween
                             ) {
-                                AppText(text = game.emoji, fontSize = 48.sp)
+                                AppText(text = game.emoji, fontSize = 44.sp)
 
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     AppText(
                                         text = game.title,
-                                        fontSize = 16.sp,
+                                        fontSize = 15.sp,
                                         fontWeight = FontWeight.ExtraBold,
                                         color = Color.White,
                                         textAlign = TextAlign.Center,
-                                        maxLines = 1
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
                                     )
                                     Spacer(modifier = Modifier.height(2.dp))
                                     AppText(
@@ -193,7 +195,8 @@ fun GamesHubScreen(navController: NavController) {
                                         fontWeight = FontWeight.Medium,
                                         color = Color.White.copy(alpha = 0.9f),
                                         textAlign = TextAlign.Center,
-                                        maxLines = 2
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis
                                     )
                                 }
 
@@ -201,7 +204,7 @@ fun GamesHubScreen(navController: NavController) {
                                     verticalAlignment = Alignment.CenterVertically,
                                     modifier = Modifier
                                         .background(Color.White.copy(alpha = 0.25f), RoundedCornerShape(12.dp))
-                                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                                        .padding(horizontal = 12.dp, vertical = 6.dp)
                                 ) {
                                     Icon(
                                         Icons.Default.PlayArrow,

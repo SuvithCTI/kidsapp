@@ -1,5 +1,6 @@
 package com.example.kidsapp.ui.screens.learn
 
+import android.speech.tts.TextToSpeech
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -8,6 +9,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.*
@@ -15,6 +17,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -22,6 +25,7 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.kidsapp.ui.components.AppText
 import com.example.kidsapp.ui.components.bouncyClickable
+import java.util.Locale
 
 data class RhymeInfo(
     val title: String,
@@ -31,6 +35,25 @@ data class RhymeInfo(
 
 @Composable
 fun RhymesScreen(navController: NavController) {
+    val context = LocalContext.current
+    var tts by remember { mutableStateOf<TextToSpeech?>(null) }
+    var isPlaying by remember { mutableStateOf(false) }
+
+    // Initialize TextToSpeech engine for song audio playback
+    DisposableEffect(context) {
+        var textToSpeech: TextToSpeech? = null
+        textToSpeech = TextToSpeech(context) { status ->
+            if (status == TextToSpeech.SUCCESS) {
+                textToSpeech?.language = Locale.US
+                tts = textToSpeech
+            }
+        }
+        onDispose {
+            textToSpeech?.stop()
+            textToSpeech?.shutdown()
+        }
+    }
+
     val rhymesList = listOf(
         RhymeInfo(
             title = "Twinkle Twinkle Little Star",
@@ -61,6 +84,19 @@ fun RhymesScreen(navController: NavController) {
 
     var selectedRhyme by remember { mutableStateOf(rhymesList.first()) }
 
+    fun playSongAudio(lyrics: String) {
+        tts?.let { player ->
+            if (player.isSpeaking && isPlaying) {
+                player.stop()
+                isPlaying = false
+            } else {
+                val cleanLyrics = lyrics.replace(Regex("[^a-zA-Z0-9\\s,\\.!\\?]"), "")
+                player.speak(cleanLyrics, TextToSpeech.QUEUE_FLUSH, null, "rhyme_audio")
+                isPlaying = true
+            }
+        }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -78,10 +114,16 @@ fun RhymesScreen(navController: NavController) {
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             IconButton(
-                onClick = { navController.popBackStack() },
+                onClick = {
+                    tts?.stop()
+                    navController.popBackStack()
+                },
                 modifier = Modifier
                     .background(Color.White, CircleShape)
-                    .bouncyClickable { navController.popBackStack() }
+                    .bouncyClickable {
+                        tts?.stop()
+                        navController.popBackStack()
+                    }
             ) {
                 Icon(
                     Icons.AutoMirrored.Filled.ArrowBack,
@@ -98,7 +140,7 @@ fun RhymesScreen(navController: NavController) {
                     color = Color(0xFF673AB7)
                 )
                 AppText(
-                    text = "Sing along & enjoy!",
+                    text = "Sing along & play audio!",
                     fontSize = 13.sp,
                     color = Color(0xFF7E57C2)
                 )
@@ -126,7 +168,7 @@ fun RhymesScreen(navController: NavController) {
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // Lyrics Showcase Card
+        // Lyrics & Audio Player Card
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(28.dp),
@@ -158,9 +200,34 @@ fun RhymesScreen(navController: NavController) {
                     textAlign = TextAlign.Center
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(14.dp))
+
+                // Play Audio Button
+                Button(
+                    onClick = { playSongAudio(selectedRhyme.lyrics) },
+                    modifier = Modifier
+                        .height(52.dp)
+                        .bouncyClickable { playSongAudio(selectedRhyme.lyrics) },
+                    shape = RoundedCornerShape(26.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF673AB7))
+                ) {
+                    Icon(
+                        imageVector = if (isPlaying && tts?.isSpeaking == true) Icons.Default.Pause else Icons.Default.PlayArrow,
+                        contentDescription = "Play Audio",
+                        tint = Color.White
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    AppText(
+                        text = if (isPlaying && tts?.isSpeaking == true) "Pause Audio ⏸️" else "Play Song Audio 🎵",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(14.dp))
                 HorizontalDivider(color = Color(0xFFEEEEEE), thickness = 1.dp)
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(14.dp))
 
                 AppText(
                     text = selectedRhyme.lyrics,
@@ -177,7 +244,7 @@ fun RhymesScreen(navController: NavController) {
 
         // Rhymes Selection List
         AppText(
-            text = "Select a Song:",
+            text = "Select a Song to Sing:",
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
             color = Color(0xFF512DA8),
@@ -190,7 +257,10 @@ fun RhymesScreen(navController: NavController) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(68.dp)
-                    .bouncyClickable { selectedRhyme = rhyme },
+                    .bouncyClickable {
+                        selectedRhyme = rhyme
+                        playSongAudio(rhyme.lyrics)
+                    },
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = if (isSelected) Color(0xFFD1C4E9) else Color.White
@@ -204,22 +274,33 @@ fun RhymesScreen(navController: NavController) {
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        AppText(text = rhyme.emoji, fontSize = 32.sp)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        AppText(text = rhyme.emoji, fontSize = 30.sp)
                         Spacer(modifier = Modifier.width(14.dp))
                         AppText(
                             text = rhyme.title,
-                            fontSize = 16.sp,
+                            fontSize = 15.sp,
                             fontWeight = FontWeight.Bold,
-                            color = Color(0xFF512DA8)
+                            color = Color(0xFF512DA8),
+                            maxLines = 1
                         )
                     }
 
-                    Icon(
-                        Icons.Default.PlayArrow,
-                        contentDescription = "Play",
-                        tint = Color(0xFF512DA8)
-                    )
+                    IconButton(
+                        onClick = {
+                            selectedRhyme = rhyme
+                            playSongAudio(rhyme.lyrics)
+                        }
+                    ) {
+                        Icon(
+                            imageVector = if (isSelected && isPlaying && tts?.isSpeaking == true) Icons.Default.Pause else Icons.Default.PlayArrow,
+                            contentDescription = "Play",
+                            tint = Color(0xFF512DA8)
+                        )
+                    }
                 }
             }
             Spacer(modifier = Modifier.height(10.dp))
