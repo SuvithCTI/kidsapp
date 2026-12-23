@@ -1,5 +1,7 @@
 package com.example.kidsapp.ui.screens.avatar
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -9,6 +11,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.CameraAlt
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.*
@@ -28,14 +31,26 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.kidsapp.UserProfile
+import com.example.kidsapp.ui.components.AvatarDisplay
 import com.example.kidsapp.ui.components.VectorAvatar
 import com.example.kidsapp.ui.components.bouncyClickable
 import com.example.kidsapp.ui.components.AppText
 
 @Composable
 fun AvatarScreen(navController: NavController) {
-    var name by remember { mutableStateOf("") }
-    var selectedAvatar by remember { mutableStateOf<Int?>(1) }
+    var name by remember { mutableStateOf(UserProfile.name.value.ifBlank { "" }) }
+    var selectedAvatar by remember { mutableStateOf<Int?>(UserProfile.avatarId.value) }
+    var hasCustomPhoto by remember { mutableStateOf(!UserProfile.customAvatarUri.value.isNullOrBlank()) }
+
+    // Photo Gallery Launcher for Real-time Photo Avatar
+    val photoPickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.GetContent()
+    ) { uri ->
+        if (uri != null) {
+            UserProfile.customAvatarUri.value = uri.toString()
+            hasCustomPhoto = true
+        }
+    }
 
     val backgroundGradient = Brush.verticalGradient(
         colors = listOf(Color(0xFF81D4FA), Color(0xFFE1F5FE))
@@ -62,14 +77,79 @@ fun AvatarScreen(navController: NavController) {
         )
         Spacer(modifier = Modifier.height(4.dp))
         AppText(
-            text = "Pick a character you like!",
-            fontSize = 16.sp,
+            text = "Pick a character or take a selfie photo!",
+            fontSize = 15.sp,
             fontWeight = FontWeight.Medium,
             color = Color(0xFF0277BD),
             textAlign = TextAlign.Center
         )
         
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(20.dp))
+
+        // Real-Time Custom Photo Avatar Card
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(24.dp),
+            colors = CardDefaults.cardColors(containerColor = Color.White),
+            elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        modifier = Modifier
+                            .size(64.dp)
+                            .clip(CircleShape)
+                            .border(3.dp, Color(0xFFFFB300), CircleShape),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        AvatarDisplay(modifier = Modifier.fillMaxSize())
+                    }
+                    Spacer(modifier = Modifier.width(14.dp))
+                    Column {
+                        AppText(
+                            text = if (hasCustomPhoto) "Realtime Custom Photo! 📸" else "Your Photo Selfie",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF1A237E)
+                        )
+                        AppText(
+                            text = if (hasCustomPhoto) "Custom photo active" else "Use real-time picture",
+                            fontSize = 12.sp,
+                            color = Color(0xFF0277BD)
+                        )
+                    }
+                }
+
+                Button(
+                    onClick = { photoPickerLauncher.launch("image/*") },
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1565C0)),
+                    shape = RoundedCornerShape(16.dp),
+                    modifier = Modifier.bouncyClickable { photoPickerLauncher.launch("image/*") }
+                ) {
+                    Icon(Icons.Default.CameraAlt, contentDescription = "Camera", tint = Color.White, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(6.dp))
+                    AppText("Photo", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                }
+            }
+        }
+        
+        Spacer(modifier = Modifier.height(20.dp))
+
+        AppText(
+            text = "Or Select a 3D Character:",
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color(0xFF1A237E),
+            modifier = Modifier.align(Alignment.Start)
+        )
+        
+        Spacer(modifier = Modifier.height(12.dp))
         
         // Avatar Selection Grid (3x2)
         val avatars = listOf(1, 2, 3, 4, 5, 6)
@@ -83,8 +163,12 @@ fun AvatarScreen(navController: NavController) {
                     Box(modifier = Modifier.weight(1f)) {
                         AvatarSelectionItem(
                             id = id,
-                            isSelected = selectedAvatar == id,
-                            onClick = { selectedAvatar = id }
+                            isSelected = !hasCustomPhoto && selectedAvatar == id,
+                            onClick = {
+                                selectedAvatar = id
+                                UserProfile.customAvatarUri.value = null
+                                hasCustomPhoto = false
+                            }
                         )
                     }
                 }
@@ -116,9 +200,11 @@ fun AvatarScreen(navController: NavController) {
         // Continue Button
         Button(
             onClick = {
-                if (name.isNotBlank() && selectedAvatar != null) {
+                if (name.isNotBlank()) {
                     UserProfile.name.value = name
-                    UserProfile.avatarId.value = selectedAvatar!!
+                    if (!hasCustomPhoto && selectedAvatar != null) {
+                        UserProfile.avatarId.value = selectedAvatar!!
+                    }
                     navController.navigate("home")
                 }
             },
@@ -126,9 +212,11 @@ fun AvatarScreen(navController: NavController) {
                 .fillMaxWidth()
                 .height(64.dp)
                 .bouncyClickable {
-                    if (name.isNotBlank() && selectedAvatar != null) {
+                    if (name.isNotBlank()) {
                         UserProfile.name.value = name
-                        UserProfile.avatarId.value = selectedAvatar!!
+                        if (!hasCustomPhoto && selectedAvatar != null) {
+                            UserProfile.avatarId.value = selectedAvatar!!
+                        }
                         navController.navigate("home")
                     }
                 },
@@ -137,7 +225,7 @@ fun AvatarScreen(navController: NavController) {
                 containerColor = Color(0xFF9C27B0),
                 disabledContainerColor = Color.Gray
             ),
-            enabled = name.isNotBlank() && selectedAvatar != null
+            enabled = name.isNotBlank()
         ) {
             AppText("Continue", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Color.White)
             Spacer(modifier = Modifier.width(8.dp))
@@ -162,7 +250,7 @@ fun AvatarSelectionItem(id: Int, isSelected: Boolean, onClick: () -> Unit) {
                 shape = CircleShape
             )
             .bouncyClickable(onClick)
-            .padding(12.dp),
+            .padding(10.dp),
         contentAlignment = Alignment.Center
     ) {
         VectorAvatar(id = id, modifier = Modifier.fillMaxSize())

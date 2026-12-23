@@ -49,6 +49,7 @@ object UserProfile {
     var name = mutableStateOf("Little Star")
     var age = mutableStateOf("")
     var avatarId = mutableStateOf(1)
+    var customAvatarUri = mutableStateOf<String?>(null)
     var language = mutableStateOf("English")
 }
 
