@@ -9,7 +9,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.TextUnit
 import com.example.kidsapp.UserProfile
-import com.example.kidsapp.utils.TranslatorUtil
+import com.example.kidsapp.utils.LocalTranslator
 
 @Composable
 fun AppText(
@@ -23,16 +23,9 @@ fun AppText(
     overflow: TextOverflow = TextOverflow.Clip,
     softWrap: Boolean = true
 ) {
-    var translatedText by remember(text, UserProfile.language.value) { mutableStateOf(text) }
-
-    LaunchedEffect(text, UserProfile.language.value) {
-        if (UserProfile.language.value == "English") {
-            translatedText = text
-        } else {
-            TranslatorUtil.translate(text, UserProfile.language.value) { result ->
-                translatedText = result
-            }
-        }
+    val currentLang = UserProfile.language.value
+    val translatedText = remember(text, currentLang) {
+        LocalTranslator.translate(text, currentLang)
     }
 
     Text(
