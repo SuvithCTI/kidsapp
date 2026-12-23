@@ -2,13 +2,13 @@ package com.example.kidsapp.ui.screens.learn
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -40,10 +40,13 @@ fun LearnScreen(navController: NavController) {
         modifier = Modifier
             .fillMaxSize()
             .background(Color(0xFFE8EAF6)) // Soft indigo
+            .statusBarsPadding()
             .padding(16.dp)
+            .verticalScroll(rememberScrollState())
     ) {
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(8.dp))
         
+        // Header
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -60,68 +63,79 @@ fun LearnScreen(navController: NavController) {
             
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text("Let's Learn!", fontSize = 24.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF3F51B5))
-                Text("Tap on a category", fontSize = 14.sp, color = Color(0xFF5C6BC0))
+                Text("Tap on a category", fontSize = 13.sp, color = Color(0xFF5C6BC0))
             }
             
             Card(
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(containerColor = Color(0xFFFFD54F))
             ) {
-                Row(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("⭐ 25", fontWeight = FontWeight.Bold, color = Color(0xFFE65100))
+                Row(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(Icons.Default.Star, contentDescription = "Star", tint = Color(0xFFE65100), modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("25", fontWeight = FontWeight.Bold, color = Color(0xFFE65100))
                 }
             }
         }
         
-        Spacer(modifier = Modifier.height(32.dp))
-        
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(2),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-            modifier = Modifier.weight(1f)
-        ) {
-            items(categories) { category ->
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .aspectRatio(1f)
-                        .bouncyClickable {
-                            when (category.title) {
-                                "ABC Letters" -> navController.navigate("abc_letters")
-                                "Tamil Letters" -> navController.navigate("tamil_letters")
-                                "123 Numbers" -> navController.navigate("numbers_learn")
-                                "Shapes" -> navController.navigate("shapes_learn")
-                                "Colors" -> navController.navigate("colors_learn")
-                                "Fruits & Veggies" -> navController.navigate("fruits_learn")
-                                "Animals" -> navController.navigate("animal_game")
-                                "Body Parts" -> navController.navigate("body_parts_game")
-                                else -> navController.navigate("quiz")
-                            }
-                        },
-                    shape = RoundedCornerShape(24.dp),
-                    colors = CardDefaults.cardColors(containerColor = Color.White),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
-                ) {
-                    Column(
+        Spacer(modifier = Modifier.height(24.dp))
+
+        // Grid of Categories
+        val chunkedCategories = categories.chunked(2)
+        chunkedCategories.forEach { rowCategories ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                rowCategories.forEach { category ->
+                    Card(
                         modifier = Modifier
-                            .fillMaxSize()
-                            .padding(16.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
+                            .weight(1f)
+                            .height(150.dp)
+                            .bouncyClickable {
+                                when (category.title) {
+                                    "ABC Letters" -> navController.navigate("abc_letters")
+                                    "Tamil Letters" -> navController.navigate("tamil_letters")
+                                    "123 Numbers" -> navController.navigate("numbers_learn")
+                                    "Shapes" -> navController.navigate("shapes_learn")
+                                    "Colors" -> navController.navigate("colors_learn")
+                                    "Fruits & Veggies" -> navController.navigate("fruits_learn")
+                                    "Animals" -> navController.navigate("animal_game")
+                                    "Body Parts" -> navController.navigate("body_parts_game")
+                                    else -> navController.navigate("quiz")
+                                }
+                            },
+                        shape = RoundedCornerShape(24.dp),
+                        colors = CardDefaults.cardColors(containerColor = Color.White),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
                     ) {
-                        Text(text = category.emoji, fontSize = 56.sp)
-                        Spacer(modifier = Modifier.height(12.dp))
-                        Text(
-                            text = category.title,
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color(0xFF1A237E), // Darker blue like in the screenshot
-                            textAlign = TextAlign.Center
-                        )
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(12.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            Text(text = category.emoji, fontSize = 48.sp)
+                            Spacer(modifier = Modifier.height(8.dp))
+                            Text(
+                                text = category.title,
+                                fontSize = 16.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = Color(0xFF1A237E),
+                                textAlign = TextAlign.Center,
+                                maxLines = 1
+                            )
+                        }
                     }
                 }
             }
+            Spacer(modifier = Modifier.height(16.dp))
         }
+
+        Spacer(modifier = Modifier.height(16.dp))
     }
 }

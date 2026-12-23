@@ -55,7 +55,8 @@ fun ParentDashboardScreen(navController: NavController) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 48.dp, start = 24.dp, end = 24.dp)
+                        .statusBarsPadding()
+                        .padding(top = 16.dp, start = 24.dp, end = 24.dp)
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),

@@ -3,11 +3,10 @@ package com.example.kidsapp.ui.screens.learn
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
@@ -38,10 +37,12 @@ fun NumbersLearnScreen(navController: NavController) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFE8F5E9)) // Soft green background
+            .background(Color(0xFFE8F5E9))
+            .statusBarsPadding()
             .padding(16.dp)
+            .verticalScroll(rememberScrollState())
     ) {
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(8.dp))
         
         // Top Bar
         Row(
@@ -51,9 +52,9 @@ fun NumbersLearnScreen(navController: NavController) {
             IconButton(
                 onClick = { 
                     if (selectedNumber != null) {
-                        selectedNumber = null // Go back to grid
+                        selectedNumber = null
                     } else {
-                        navController.popBackStack() // Go back to Learn screen
+                        navController.popBackStack()
                     }
                 },
                 modifier = Modifier.background(Color.White, CircleShape).bouncyClickable {
@@ -68,64 +69,67 @@ fun NumbersLearnScreen(navController: NavController) {
             }
             Spacer(modifier = Modifier.width(16.dp))
             Text(
-                text = if (selectedNumber == null) "Learn Numbers" else "Number ${selectedNumber}", 
-                fontSize = 28.sp, 
+                text = if (selectedNumber == null) "123 Numbers" else "Number ${selectedNumber}", 
+                fontSize = 26.sp, 
                 fontWeight = FontWeight.ExtraBold, 
                 color = Color(0xFF2E7D32)
             )
         }
         
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(20.dp))
         
         AnimatedContent(targetState = selectedNumber, label = "number_anim") { num ->
             if (num == null) {
                 // Show Grid of Numbers 1 to 10
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(2),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
-                    modifier = Modifier.fillMaxSize()
-                ) {
-                    items((1..10).toList()) { i ->
-                        val color = cardColors[i % cardColors.size]
-                        Card(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .aspectRatio(1f)
-                                .bouncyClickable { selectedNumber = i },
-                            shape = RoundedCornerShape(32.dp),
-                            colors = CardDefaults.cardColors(containerColor = color),
-                            elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
+                val numbersList = (1..10).toList()
+                val chunkedNumbers = numbersList.chunked(2)
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    chunkedNumbers.forEach { rowNums ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
-                            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                                Text(i.toString(), fontSize = 72.sp, fontWeight = FontWeight.Black, color = Color(0xFF37474F))
+                            rowNums.forEach { i ->
+                                val color = cardColors[i % cardColors.size]
+                                Card(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .aspectRatio(1f)
+                                        .bouncyClickable { selectedNumber = i },
+                                    shape = RoundedCornerShape(32.dp),
+                                    colors = CardDefaults.cardColors(containerColor = color),
+                                    elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
+                                ) {
+                                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                                        Text(i.toString(), fontSize = 64.sp, fontWeight = FontWeight.Black, color = Color(0xFF37474F))
+                                    }
+                                }
                             }
                         }
+                        Spacer(modifier = Modifier.height(16.dp))
                     }
                 }
             } else {
                 // Show Interactive Detail View
                 Column(
-                    modifier = Modifier.fillMaxSize(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Card(
-                        shape = RoundedCornerShape(40.dp),
+                        shape = RoundedCornerShape(36.dp),
                         colors = CardDefaults.cardColors(containerColor = Color.White),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 12.dp),
-                        modifier = Modifier.padding(16.dp).fillMaxWidth()
+                        elevation = CardDefaults.cardElevation(defaultElevation = 10.dp),
+                        modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(
-                            modifier = Modifier.padding(32.dp).fillMaxWidth(),
+                            modifier = Modifier.padding(24.dp).fillMaxWidth(),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            Text(num.toString(), fontSize = 140.sp, fontWeight = FontWeight.Black, color = Color(0xFF1B5E20))
-                            Text(numberWords[num], fontSize = 48.sp, fontWeight = FontWeight.Bold, color = Color(0xFF388E3C))
+                            Text(num.toString(), fontSize = 110.sp, fontWeight = FontWeight.Black, color = Color(0xFF1B5E20))
+                            Text(numberWords[num], fontSize = 38.sp, fontWeight = FontWeight.Bold, color = Color(0xFF388E3C))
                             
-                            Spacer(modifier = Modifier.height(40.dp))
+                            Spacer(modifier = Modifier.height(24.dp))
                             
-                            // Visual count of items! Great for learning!
                             val emoji = emojis[num]
                             val rows = if (num > 5) 2 else 1
                             val itemsPerRow = if (num > 5) (num + 1) / 2 else num
@@ -135,10 +139,10 @@ fun NumbersLearnScreen(navController: NavController) {
                                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                         val count = if (r == 0) itemsPerRow else num - itemsPerRow
                                         for (c in 0 until count) {
-                                            Text(emoji, fontSize = 48.sp)
+                                            Text(emoji, fontSize = 42.sp)
                                         }
                                     }
-                                    Spacer(modifier = Modifier.height(16.dp))
+                                    Spacer(modifier = Modifier.height(12.dp))
                                 }
                             }
                         }
@@ -146,5 +150,7 @@ fun NumbersLearnScreen(navController: NavController) {
                 }
             }
         }
+        
+        Spacer(modifier = Modifier.height(24.dp))
     }
 }

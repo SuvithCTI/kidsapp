@@ -5,6 +5,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.shape.CircleShape
@@ -58,9 +60,14 @@ fun AnimalWhackGameScreen(navController: NavController) {
     }
 
     Column(
-        modifier = Modifier.fillMaxSize().background(Color(0xFFDCEDC8)).padding(16.dp)
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFFDCEDC8))
+            .statusBarsPadding()
+            .padding(16.dp)
+            .verticalScroll(rememberScrollState())
     ) {
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(8.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,

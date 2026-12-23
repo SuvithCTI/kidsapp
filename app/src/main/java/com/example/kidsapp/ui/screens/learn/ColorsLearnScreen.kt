@@ -66,11 +66,12 @@ fun ColorsLearnScreen(navController: NavController) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFE1F5FE)) // Soft sky blue
+            .background(Color(0xFFE1F5FE))
+            .statusBarsPadding()
             .padding(16.dp)
             .verticalScroll(rememberScrollState())
     ) {
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
         // Header
         Row(

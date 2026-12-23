@@ -2,12 +2,14 @@ package com.example.kidsapp.ui.screens.language
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.foundation.Image
@@ -30,10 +32,18 @@ import com.example.kidsapp.ui.components.bouncyClickable
 
 @Composable
 fun LanguageScreen(navController: NavController) {
-    var selectedLanguage by remember { mutableStateOf<String?>(null) }
+    var selectedLanguage by remember { mutableStateOf<String?>("English") }
+
+    val languages = listOf(
+        Pair("Tamil", "தமிழ் 🇮🇳"),
+        Pair("English", "English 🇬🇧"),
+        Pair("Hindi", "हिंदी 🇮🇳")
+    )
 
     Box(
-        modifier = Modifier.fillMaxSize().background(Color(0xFFE3F2FD))
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFFE3F2FD))
     ) {
         // Background Image
         Image(
@@ -43,77 +53,126 @@ fun LanguageScreen(navController: NavController) {
             contentScale = ContentScale.FillBounds
         )
 
-        // Overlay UI for invisible clickable areas
+        // Clean UI Overlay
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(24.dp),
+                .statusBarsPadding()
+                .padding(24.dp)
+                .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Spacer(modifier = Modifier.height(300.dp)) // Push down to Tamil button area
-            
-            // Tamil Button
-            InvisibleButton(isSelected = selectedLanguage == "Tamil") { selectedLanguage = "Tamil" }
-            Spacer(modifier = Modifier.height(24.dp))
-            
-            // English Button
-            InvisibleButton(isSelected = selectedLanguage == "English") { selectedLanguage = "English" }
-            Spacer(modifier = Modifier.height(24.dp))
-            
-            // Hindi Button
-            InvisibleButton(isSelected = selectedLanguage == "Hindi") { selectedLanguage = "Hindi" }
-            
-            Spacer(modifier = Modifier.weight(1f))
-            
-            // Bottom Row (Back and Next)
+            // Header Top Bar
             Row(
-                modifier = Modifier.fillMaxWidth().padding(bottom = 16.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Invisible Back Button
-                Box(
+                IconButton(
+                    onClick = { navController.popBackStack() },
                     modifier = Modifier
-                        .size(80.dp)
+                        .background(Color.White, CircleShape)
                         .bouncyClickable { navController.popBackStack() }
-                )
-                
-                // Invisible Next Button
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .padding(start = 16.dp)
-                        .height(80.dp)
-                        .bouncyClickable { 
-                            if (selectedLanguage != null) {
-                                navController.navigate("avatar") 
-                            }
-                        }
-                )
+                ) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color(0xFF1976D2))
+                }
             }
-        }
-    }
-}
 
-@Composable
-fun InvisibleButton(isSelected: Boolean, onClick: () -> Unit) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(110.dp)
-            .clip(RoundedCornerShape(32.dp))
-            .bouncyClickable(onClick),
-        contentAlignment = Alignment.CenterEnd
-    ) {
-        if (isSelected) {
-            Icon(
-                imageVector = Icons.Default.CheckCircle,
-                contentDescription = "Selected",
-                tint = Color.White,
+            Spacer(modifier = Modifier.height(200.dp)) // Adjust for hero header artwork
+
+            // Title Box
+            Card(
+                shape = RoundedCornerShape(24.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.White.copy(alpha = 0.95f)),
+                elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp).fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = "Choose Your Language",
+                        fontSize = 24.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = Color(0xFF1565C0)
+                    )
+                    Text(
+                        text = "உங்களின் மொழியை தேர்ந்தெடுக்கவும்",
+                        fontSize = 13.sp,
+                        color = Color(0xFF1976D2)
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            // Language Selection Buttons
+            languages.forEach { lang ->
+                val isSelected = selectedLanguage == lang.first
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(72.dp)
+                        .bouncyClickable { selectedLanguage = lang.first },
+                    shape = RoundedCornerShape(24.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (isSelected) Color(0xFFFFB300) else Color.White.copy(alpha = 0.9f)
+                    ),
+                    elevation = CardDefaults.cardElevation(defaultElevation = if (isSelected) 8.dp else 4.dp)
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(horizontal = 24.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
+                            text = lang.second,
+                            fontSize = 22.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = if (isSelected) Color.White else Color(0xFF333333)
+                        )
+                        if (isSelected) {
+                            Icon(
+                                imageVector = Icons.Default.CheckCircle,
+                                contentDescription = "Selected",
+                                tint = Color.White,
+                                modifier = Modifier.size(32.dp)
+                            )
+                        }
+                    }
+                }
+                Spacer(modifier = Modifier.height(14.dp))
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // Next Button
+            Button(
+                onClick = {
+                    if (selectedLanguage != null) {
+                        navController.navigate("avatar")
+                    }
+                },
                 modifier = Modifier
-                    .padding(end = 32.dp)
-                    .size(40.dp)
-            )
+                    .fillMaxWidth()
+                    .height(64.dp)
+                    .bouncyClickable {
+                        if (selectedLanguage != null) {
+                            navController.navigate("avatar")
+                        }
+                    },
+                shape = RoundedCornerShape(32.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50)),
+                enabled = selectedLanguage != null
+            ) {
+                Text("Next ->", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                Spacer(modifier = Modifier.width(8.dp))
+                Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = "Next", tint = Color.White)
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
         }
     }
 }

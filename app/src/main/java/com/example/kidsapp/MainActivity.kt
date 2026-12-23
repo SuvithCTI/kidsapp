@@ -41,6 +41,7 @@ object UserProfile {
     var name = mutableStateOf("Little Star")
     var age = mutableStateOf("")
     var avatarId = mutableStateOf(1)
+    var language = mutableStateOf("English")
 }
 
 class MainActivity : ComponentActivity() {

@@ -97,8 +97,8 @@ fun ColorMatchGameScreen(navController: NavController) {
         }
         
         // HUD
-        Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
-            Spacer(modifier = Modifier.height(24.dp))
+        Column(modifier = Modifier.fillMaxSize().statusBarsPadding().padding(16.dp)) {
+            Spacer(modifier = Modifier.height(8.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
