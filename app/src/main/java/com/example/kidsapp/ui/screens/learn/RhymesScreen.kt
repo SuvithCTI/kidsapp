@@ -23,9 +23,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.example.kidsapp.UserProfile
 import com.example.kidsapp.ui.components.AppText
 import com.example.kidsapp.ui.components.bouncyClickable
-import java.util.Locale
+import com.example.kidsapp.utils.LocalTranslator
 
 data class RhymeInfo(
     val title: String,
@@ -38,13 +39,14 @@ fun RhymesScreen(navController: NavController) {
     val context = LocalContext.current
     var tts by remember { mutableStateOf<TextToSpeech?>(null) }
     var isPlaying by remember { mutableStateOf(false) }
+    val currentLanguage = UserProfile.language.value
 
     // Initialize TextToSpeech engine for song audio playback
-    DisposableEffect(context) {
+    DisposableEffect(context, currentLanguage) {
         var textToSpeech: TextToSpeech? = null
         textToSpeech = TextToSpeech(context) { status ->
             if (status == TextToSpeech.SUCCESS) {
-                textToSpeech?.language = Locale.US
+                textToSpeech?.language = LocalTranslator.getLocale(currentLanguage)
                 tts = textToSpeech
             }
         }
@@ -90,7 +92,8 @@ fun RhymesScreen(navController: NavController) {
                 player.stop()
                 isPlaying = false
             } else {
-                val cleanLyrics = lyrics.replace(Regex("[^a-zA-Z0-9\\s,\\.!\\?]"), "")
+                val translatedLyrics = LocalTranslator.translate(lyrics, currentLanguage)
+                val cleanLyrics = LocalTranslator.cleanTextForSpeech(translatedLyrics)
                 player.speak(cleanLyrics, TextToSpeech.QUEUE_FLUSH, null, "rhyme_audio")
                 isPlaying = true
             }

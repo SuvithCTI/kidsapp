@@ -19,6 +19,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.example.kidsapp.ui.components.AppText
 import com.example.kidsapp.ui.components.bouncyClickable
 
 @Composable
@@ -94,13 +95,13 @@ fun TamilLettersScreen(navController: NavController) {
             }
 
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
+                AppText(
                     text = "தமிழ் எழுத்துக்கள்",
                     fontSize = 24.sp,
                     fontWeight = FontWeight.ExtraBold,
                     color = Color(0xFF3F51B5)
                 )
-                Text(
+                AppText(
                     text = "Tamil Alphabets & Learn",
                     fontSize = 13.sp,
                     color = Color(0xFF5C6BC0)
@@ -179,30 +180,44 @@ fun TamilLettersScreen(navController: NavController) {
                 onClick = { activeTab = 0; selectedLetter = vowels.first() },
                 modifier = Modifier
                     .weight(1f)
-                    .height(50.dp)
+                    .height(52.dp)
                     .bouncyClickable { activeTab = 0; selectedLetter = vowels.first() },
                 shape = RoundedCornerShape(16.dp),
+                contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = if (activeTab == 0) Color(0xFF3F51B5) else Color.White,
                     contentColor = if (activeTab == 0) Color.White else Color(0xFF3F51B5)
                 )
             ) {
-                Text("உயிர் எழுத்துக்கள்", fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                AppText(
+                    text = "உயிர் எழுத்துக்கள்",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 14.sp,
+                    maxLines = 1,
+                    softWrap = false
+                )
             }
 
             Button(
                 onClick = { activeTab = 1; selectedLetter = consonants.first() },
                 modifier = Modifier
                     .weight(1f)
-                    .height(50.dp)
+                    .height(52.dp)
                     .bouncyClickable { activeTab = 1; selectedLetter = consonants.first() },
                 shape = RoundedCornerShape(16.dp),
+                contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = if (activeTab == 1) Color(0xFF3F51B5) else Color.White,
                     contentColor = if (activeTab == 1) Color.White else Color(0xFF3F51B5)
                 )
             ) {
-                Text("மெய் எழுத்துக்கள்", fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                AppText(
+                    text = "மெய் எழுத்துக்கள்",
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 14.sp,
+                    maxLines = 1,
+                    softWrap = false
+                )
             }
         }
 

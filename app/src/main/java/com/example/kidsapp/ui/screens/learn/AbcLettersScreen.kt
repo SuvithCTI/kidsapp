@@ -33,6 +33,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.PlayerView
 import androidx.navigation.NavController
 import com.example.kidsapp.R
+import com.example.kidsapp.ui.components.AppText
 import com.example.kidsapp.ui.components.bouncyClickable
 
 @OptIn(UnstableApi::class)
@@ -123,13 +124,13 @@ fun AbcLettersScreen(navController: NavController) {
             }
 
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
+                AppText(
                     text = "ABC Alphabets",
                     fontSize = 22.sp,
                     fontWeight = FontWeight.ExtraBold,
                     color = Color(0xFF3F51B5)
                 )
-                Text(
+                AppText(
                     text = "English Letters Video & Learn",
                     fontSize = 13.sp,
                     color = Color(0xFF5C6BC0)
@@ -144,7 +145,7 @@ fun AbcLettersScreen(navController: NavController) {
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text("⭐ 30", fontWeight = FontWeight.Bold, color = Color(0xFFE65100))
+                    AppText("⭐ 30", fontWeight = FontWeight.Bold, color = Color(0xFFE65100))
                 }
             }
         }
@@ -216,7 +217,7 @@ fun AbcLettersScreen(navController: NavController) {
                     tint = Color.White
                 )
                 Spacer(modifier = Modifier.width(6.dp))
-                Text(if (isPlaying) "Pause" else "Play", color = Color.White, fontWeight = FontWeight.Bold)
+                AppText(if (isPlaying) "Pause" else "Play", color = Color.White, fontWeight = FontWeight.Bold)
             }
 
             // Replay Button
@@ -236,7 +237,7 @@ fun AbcLettersScreen(navController: NavController) {
             ) {
                 Icon(Icons.Default.Replay, contentDescription = "Replay", tint = Color.White)
                 Spacer(modifier = Modifier.width(6.dp))
-                Text("Replay", color = Color.White, fontWeight = FontWeight.Bold)
+                AppText("Replay", color = Color.White, fontWeight = FontWeight.Bold)
             }
 
             // Mute / Unmute Button
@@ -283,7 +284,7 @@ fun AbcLettersScreen(navController: NavController) {
                     modifier = Modifier.padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
+                    AppText(
                         text = letter.first,
                         fontSize = 44.sp,
                         fontWeight = FontWeight.Bold,
@@ -291,13 +292,13 @@ fun AbcLettersScreen(navController: NavController) {
                     )
                     Spacer(modifier = Modifier.width(16.dp))
                     Column {
-                        Text(
+                        AppText(
                             text = "Letter ${letter.first}",
                             fontSize = 20.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color(0xFF1A237E)
                         )
-                        Text(
+                        AppText(
                             text = letter.second,
                             fontSize = 16.sp,
                             color = Color(0xFF424242)
@@ -309,7 +310,7 @@ fun AbcLettersScreen(navController: NavController) {
         }
 
         // Section Title
-        Text(
+        AppText(
             text = "English Letters (A - Z)",
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
@@ -343,7 +344,7 @@ fun AbcLettersScreen(navController: NavController) {
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center
                         ) {
-                            Text(
+                            AppText(
                                 text = letter.first,
                                 fontSize = 28.sp,
                                 fontWeight = FontWeight.Bold,
@@ -368,7 +369,7 @@ fun AbcLettersScreen(navController: NavController) {
             shape = RoundedCornerShape(28.dp),
             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50))
         ) {
-            Text(
+            AppText(
                 "Take ABC Quiz 🎯",
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,

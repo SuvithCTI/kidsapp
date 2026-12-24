@@ -199,12 +199,19 @@ fun AnimalsLearnScreen(navController: NavController) {
                         .height(44.dp)
                         .bouncyClickable { filterTab = tab },
                     shape = RoundedCornerShape(16.dp),
+                    contentPadding = PaddingValues(horizontal = 4.dp, vertical = 2.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = if (isSelected) Color(0xFFF57F17) else Color.White,
                         contentColor = if (isSelected) Color.White else Color(0xFFF57F17)
                     )
                 ) {
-                    AppText(text = tab, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                    AppText(
+                        text = tab,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 13.sp,
+                        maxLines = 1,
+                        softWrap = false
+                    )
                 }
             }
         }

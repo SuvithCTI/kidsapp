@@ -27,7 +27,7 @@ import com.example.kidsapp.ui.screens.learn.LearnScreen
 import com.example.kidsapp.ui.screens.learn.NumbersLearnScreen
 import com.example.kidsapp.ui.screens.learn.RhymesScreen
 import com.example.kidsapp.ui.screens.learn.ShapesLearnScreen
-import com.example.kidsapp.ui.screens.learn.StoriesScreen
+import com.example.kidsapp.ui.screens.stories.StoriesScreen
 import com.example.kidsapp.ui.screens.learn.TamilLettersScreen
 import com.example.kidsapp.ui.screens.quiz.QuizScreen
 import com.example.kidsapp.ui.screens.splash.SplashScreen
@@ -46,7 +46,7 @@ import androidx.compose.runtime.mutableStateOf
 
 // Simple global state for prototype purposes
 object UserProfile {
-    var name = mutableStateOf("Little Star")
+    var name = mutableStateOf("")
     var age = mutableStateOf("")
     var avatarId = mutableStateOf(1)
     var customAvatarUri = mutableStateOf<String?>(null)

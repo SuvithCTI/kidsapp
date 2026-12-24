@@ -113,17 +113,26 @@ fun GamesHubScreen(navController: NavController) {
                 )
             }
 
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Column(
+                modifier = Modifier.weight(1f),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
                 AppText(
                     text = "Fun Games Arcade 🎮",
-                    fontSize = 22.sp,
+                    fontSize = 20.sp,
                     fontWeight = FontWeight.ExtraBold,
-                    color = Color(0xFF006064)
+                    color = Color(0xFF006064),
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
                 AppText(
                     text = "Play games & win stars!",
                     fontSize = 13.sp,
-                    color = Color(0xFF00838F)
+                    color = Color(0xFF00838F),
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
 

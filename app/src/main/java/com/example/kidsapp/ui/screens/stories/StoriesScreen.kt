@@ -21,7 +21,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -30,9 +29,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.example.kidsapp.UserProfile
 import com.example.kidsapp.ui.components.AppText
 import com.example.kidsapp.ui.components.bouncyClickable
-import java.util.Locale
+import com.example.kidsapp.utils.LocalTranslator
 
 data class StoryItem(
     val id: String,
@@ -113,6 +113,7 @@ fun StoriesScreen(navController: NavController) {
     val context = LocalContext.current
     var selectedStoryIndex by remember { mutableStateOf(0) }
     val selectedStory = sampleStories[selectedStoryIndex]
+    val currentLanguage = UserProfile.language.value
 
     // TTS Setup
     var tts by remember { mutableStateOf<TextToSpeech?>(null) }
@@ -120,11 +121,11 @@ fun StoriesScreen(navController: NavController) {
     var currentParagraphIndex by remember { mutableStateOf(-1) }
     var selectedQuizAnswer by remember { mutableStateOf<Int?>(null) }
 
-    DisposableEffect(context) {
+    DisposableEffect(context, currentLanguage) {
         var textToSpeech: TextToSpeech? = null
         textToSpeech = TextToSpeech(context) { status ->
             if (status == TextToSpeech.SUCCESS) {
-                textToSpeech?.language = Locale.US
+                textToSpeech?.language = LocalTranslator.getLocale(currentLanguage)
                 textToSpeech?.setSpeechRate(0.85f)
                 tts = textToSpeech
             }
@@ -166,7 +167,8 @@ fun StoriesScreen(navController: NavController) {
     val playAllParagraphs = {
         tts?.stop()
         selectedStory.paragraphs.forEachIndexed { index, paragraph ->
-            val cleanText = paragraph.replace(Regex("^\\d+\\.\\s*"), "")
+            val translatedParagraph = LocalTranslator.translate(paragraph, currentLanguage)
+            val cleanText = LocalTranslator.cleanTextForSpeech(translatedParagraph.replace(Regex("^\\d+\\.\\s*"), ""))
             tts?.speak(cleanText, TextToSpeech.QUEUE_ADD, null, index.toString())
         }
     }
@@ -180,7 +182,8 @@ fun StoriesScreen(navController: NavController) {
     val playSingleParagraph = { paragraph: String, index: Int ->
         tts?.stop()
         currentParagraphIndex = index
-        val cleanText = paragraph.replace(Regex("^\\d+\\.\\s*"), "")
+        val translatedParagraph = LocalTranslator.translate(paragraph, currentLanguage)
+        val cleanText = LocalTranslator.cleanTextForSpeech(translatedParagraph.replace(Regex("^\\d+\\.\\s*"), ""))
         tts?.speak(cleanText, TextToSpeech.QUEUE_FLUSH, null, index.toString())
     }
 

@@ -43,7 +43,7 @@ fun SplashScreen(navController: NavController) {
                 modifier = Modifier
                     .fillMaxWidth(0.88f)
                     .height(90.dp)
-                    .bouncyClickable { navController.navigate("language") }
+                    .bouncyClickable { navController.navigate("avatar") }
             )
         }
     }

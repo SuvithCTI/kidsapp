@@ -18,6 +18,8 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
@@ -113,16 +115,18 @@ fun ColorMatchGameScreen(navController: NavController) {
                 }
                 
                 Card(
+                    modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
                     shape = RoundedCornerShape(24.dp),
                     colors = CardDefaults.cardColors(containerColor = Color.White),
                     elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
                 ) {
                     Row(
-                        modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp).fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center
                     ) {
-                        AppText("Find: ", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Color(0xFF424242))
-                        AppText(targetColor.value, fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = colorMap[targetColor.value]!!)
+                        AppText("Find: ", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color(0xFF424242))
+                        AppText(targetColor.value, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = colorMap[targetColor.value]!!)
                     }
                 }
                 

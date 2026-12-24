@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
@@ -199,10 +200,12 @@ fun DashboardOverview() {
             Spacer(modifier = Modifier.height(32.dp))
         }
     }
+
 @Composable
 fun ProfileContent() {
     var childName by remember { mutableStateOf(UserProfile.name.value) }
     var childAge by remember { mutableStateOf(UserProfile.age.value) }
+    var selectedLanguage by remember { mutableStateOf(UserProfile.language.value.ifBlank { "English" }) }
     var isSaved by remember { mutableStateOf(false) }
 
     Card(
@@ -235,12 +238,56 @@ fun ProfileContent() {
                 shape = RoundedCornerShape(12.dp)
             )
             
+            Spacer(modifier = Modifier.height(4.dp))
+
+            // Language Selection Section in Profile
+            AppText("App Language", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1A237E))
+            
+            val languages = listOf("English", "Tamil", "Hindi")
+            val languageLabels = mapOf(
+                "English" to "English 🇬🇧",
+                "Tamil" to "தமிழ் 🇮🇳",
+                "Hindi" to "हिंदी 🇮🇳"
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                languages.forEach { lang ->
+                    val isSelected = selectedLanguage == lang
+                    Button(
+                        onClick = {
+                            selectedLanguage = lang
+                            isSaved = false
+                        },
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(48.dp),
+                        shape = RoundedCornerShape(14.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (isSelected) Color(0xFF1565C0) else Color(0xFFF0F0F0),
+                            contentColor = if (isSelected) Color.White else Color(0xFF424242)
+                        ),
+                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 6.dp)
+                    ) {
+                        AppText(
+                            text = languageLabels[lang] ?: lang,
+                            fontSize = 13.sp,
+                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                }
+            }
+
             Spacer(modifier = Modifier.height(8.dp))
             
             Button(
                 onClick = { 
                     UserProfile.name.value = childName
                     UserProfile.age.value = childAge
+                    UserProfile.language.value = selectedLanguage
                     isSaved = true 
                 },
                 modifier = Modifier

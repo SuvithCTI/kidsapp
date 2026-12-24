@@ -22,6 +22,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.example.kidsapp.ui.components.AppText
 import com.example.kidsapp.ui.components.bouncyClickable
 
 data class ColorItem(
@@ -93,13 +94,13 @@ fun ColorsLearnScreen(navController: NavController) {
             }
 
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
+                AppText(
                     text = "World of Colors 🎨",
                     fontSize = 24.sp,
                     fontWeight = FontWeight.ExtraBold,
                     color = Color(0xFF0277BD)
                 )
-                Text(
+                AppText(
                     text = "Tap colors & mix them!",
                     fontSize = 13.sp,
                     color = Color(0xFF039BE5)
@@ -116,7 +117,7 @@ fun ColorsLearnScreen(navController: NavController) {
                 ) {
                     Icon(Icons.Default.Star, contentDescription = "Star", tint = Color(0xFFE65100), modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("40", fontWeight = FontWeight.Bold, color = Color(0xFFE65100))
+                    AppText("40", fontWeight = FontWeight.Bold, color = Color(0xFFE65100))
                 }
             }
         }
@@ -143,12 +144,12 @@ fun ColorsLearnScreen(navController: NavController) {
                         .border(4.dp, Color.White, CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(text = selectedColor.emoji, fontSize = 48.sp)
+                    AppText(text = selectedColor.emoji, fontSize = 48.sp)
                 }
 
                 Spacer(modifier = Modifier.height(16.dp))
 
-                Text(
+                AppText(
                     text = selectedColor.name,
                     fontSize = 28.sp,
                     fontWeight = FontWeight.ExtraBold,
@@ -159,14 +160,14 @@ fun ColorsLearnScreen(navController: NavController) {
                 HorizontalDivider(color = Color(0xFFEEEEEE), thickness = 1.dp)
                 Spacer(modifier = Modifier.height(12.dp))
 
-                Text(
+                AppText(
                     text = "Things with this color:",
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF0277BD)
                 )
                 Spacer(modifier = Modifier.height(4.dp))
-                Text(
+                AppText(
                     text = selectedColor.examples,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -192,7 +193,7 @@ fun ColorsLearnScreen(navController: NavController) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Default.Palette, contentDescription = "Mix", tint = Color(0xFFF57F17))
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(
+                    AppText(
                         text = "Magic Color Mixer ✨",
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold,
@@ -214,10 +215,10 @@ fun ColorsLearnScreen(navController: NavController) {
                             .background(mixColor1?.color ?: Color.Red, CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(mixColor1?.name?.take(1) ?: "", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                        AppText(mixColor1?.name?.take(1) ?: "", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 20.sp)
                     }
 
-                    Text("+", fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFFF57F17))
+                    AppText("+", fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFFF57F17))
 
                     // Color 2 Bubble
                     Box(
@@ -226,10 +227,10 @@ fun ColorsLearnScreen(navController: NavController) {
                             .background(mixColor2?.color ?: Color.Yellow, CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(mixColor2?.name?.take(1) ?: "", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 20.sp)
+                        AppText(mixColor2?.name?.take(1) ?: "", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 20.sp)
                     }
 
-                    Text("=", fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFFF57F17))
+                    AppText("=", fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFFF57F17))
 
                     // Result Bubble
                     Box(
@@ -238,13 +239,13 @@ fun ColorsLearnScreen(navController: NavController) {
                             .background(mixedResultName.second, CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("✨", fontSize = 28.sp)
+                        AppText("✨", fontSize = 28.sp)
                     }
                 }
 
                 Spacer(modifier = Modifier.height(12.dp))
 
-                Text(
+                AppText(
                     text = "Result: ${mixedResultName.first}",
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
@@ -256,7 +257,7 @@ fun ColorsLearnScreen(navController: NavController) {
         Spacer(modifier = Modifier.height(24.dp))
 
         // Colors Palette Grid
-        Text(
+        AppText(
             text = "Pick a Color:",
             fontSize = 18.sp,
             fontWeight = FontWeight.Bold,
@@ -292,9 +293,9 @@ fun ColorsLearnScreen(navController: NavController) {
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center
                         ) {
-                            Text(text = c.emoji, fontSize = 24.sp)
+                            AppText(text = c.emoji, fontSize = 24.sp)
                             Spacer(modifier = Modifier.height(2.dp))
-                            Text(
+                            AppText(
                                 text = c.name,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
@@ -321,7 +322,7 @@ fun ColorsLearnScreen(navController: NavController) {
         ) {
             Icon(Icons.Default.SportsEsports, contentDescription = "Play", tint = Color.White)
             Spacer(modifier = Modifier.width(8.dp))
-            Text(
+            AppText(
                 "Play Color Balloon Game 🎈",
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,

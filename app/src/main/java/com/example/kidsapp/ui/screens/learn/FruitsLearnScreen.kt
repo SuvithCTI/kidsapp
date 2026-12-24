@@ -20,6 +20,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import com.example.kidsapp.ui.components.AppText
 import com.example.kidsapp.ui.components.bouncyClickable
 
 data class FruitItem(
@@ -84,13 +85,13 @@ fun FruitsLearnScreen(navController: NavController) {
             }
 
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
+                AppText(
                     text = "Fruits & Veggies 🍎🥦",
                     fontSize = 22.sp,
                     fontWeight = FontWeight.ExtraBold,
                     color = Color(0xFF2E7D32)
                 )
-                Text(
+                AppText(
                     text = "Yummy & Healthy Food!",
                     fontSize = 13.sp,
                     color = Color(0xFF4CAF50)
@@ -107,7 +108,7 @@ fun FruitsLearnScreen(navController: NavController) {
                 ) {
                     Icon(Icons.Default.Star, contentDescription = "Star", tint = Color(0xFFE65100), modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("45", fontWeight = FontWeight.Bold, color = Color(0xFFE65100))
+                    AppText("45", fontWeight = FontWeight.Bold, color = Color(0xFFE65100))
                 }
             }
         }
@@ -133,13 +134,13 @@ fun FruitsLearnScreen(navController: NavController) {
                         .background(Color(0xFFE8F5E9), CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(text = selectedItem.emoji, fontSize = 64.sp)
+                    AppText(text = selectedItem.emoji, fontSize = 64.sp)
                 }
 
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
+                    AppText(
                         text = selectedItem.name,
                         fontSize = 28.sp,
                         fontWeight = FontWeight.ExtraBold,
@@ -148,7 +149,7 @@ fun FruitsLearnScreen(navController: NavController) {
                     Spacer(modifier = Modifier.width(8.dp))
                     SuggestionChip(
                         onClick = {},
-                        label = { Text(selectedItem.type, fontWeight = FontWeight.Bold, fontSize = 12.sp) },
+                        label = { AppText(selectedItem.type, fontWeight = FontWeight.Bold, fontSize = 12.sp) },
                         colors = SuggestionChipDefaults.suggestionChipColors(
                             containerColor = if (selectedItem.type == "Fruit") Color(0xFFFFEBEE) else Color(0xFFE8F5E9),
                             labelColor = if (selectedItem.type == "Fruit") Color(0xFFC62828) else Color(0xFF2E7D32)
@@ -160,14 +161,14 @@ fun FruitsLearnScreen(navController: NavController) {
                 HorizontalDivider(color = Color(0xFFEEEEEE), thickness = 1.dp)
                 Spacer(modifier = Modifier.height(12.dp))
 
-                Text(
+                AppText(
                     text = "Health Fun Fact:",
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold,
                     color = Color(0xFF2E7D32)
                 )
                 Spacer(modifier = Modifier.height(4.dp))
-                Text(
+                AppText(
                     text = selectedItem.funFact,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -193,15 +194,18 @@ fun FruitsLearnScreen(navController: NavController) {
                         .height(46.dp)
                         .bouncyClickable { filterType = type },
                     shape = RoundedCornerShape(16.dp),
+                    contentPadding = PaddingValues(horizontal = 4.dp, vertical = 2.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = if (isSelected) Color(0xFF2E7D32) else Color.White,
                         contentColor = if (isSelected) Color.White else Color(0xFF2E7D32)
                     )
                 ) {
-                    Text(
+                    AppText(
                         text = if (type == "All") "All 🍎🥦" else if (type == "Fruit") "Fruits 🍎" else "Veggies 🥦",
                         fontWeight = FontWeight.Bold,
-                        fontSize = 13.sp
+                        fontSize = 13.sp,
+                        maxLines = 1,
+                        softWrap = false
                     )
                 }
             }
@@ -236,9 +240,9 @@ fun FruitsLearnScreen(navController: NavController) {
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center
                         ) {
-                            Text(text = item.emoji, fontSize = 36.sp)
+                            AppText(text = item.emoji, fontSize = 36.sp)
                             Spacer(modifier = Modifier.height(4.dp))
-                            Text(
+                            AppText(
                                 text = item.name,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Bold,
@@ -266,7 +270,7 @@ fun FruitsLearnScreen(navController: NavController) {
         ) {
             Icon(Icons.Default.SportsEsports, contentDescription = "Play", tint = Color.White)
             Spacer(modifier = Modifier.width(8.dp))
-            Text(
+            AppText(
                 "Play Fruit Pop Game 🫧",
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold,
